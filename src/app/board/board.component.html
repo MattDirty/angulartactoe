@@ -1,0 +1,18 @@
+<h1>{{currentPlayer}}'s Turn</h1>
+
+<div class="game-grid">
+    @for(row of [0, 1, 2]; track row) {
+        @for(col of [0, 1, 2]; track col) {
+            <app-square [row]="row" [col]="col" [value]="gameGrid[row][col]" (click)="handleClick(row, col)"/>
+        }
+    }
+</div>
+
+@if (isOver()) {
+    @if (winner) {
+        <h2>{{winner}} wins!</h2>
+    } @else {
+        <h2>It's a draw!</h2>
+    }
+    <button (click)="resetGame()">Reset Game</button>
+}

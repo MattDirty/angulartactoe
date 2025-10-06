@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+.square {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  font-size: 2em;
+  font-weight: bold;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #000;
+  cursor: pointer;
+
+  .value {
+    pointer-events: none;
+    position: absolute;
+  }
+  &.row-0 {
+    border-top: none;
+  }
+  &.row-2 {
+    border-bottom: none;
+  }
+  &.col-0 {
+    border-left: none;
+  }
+  &.col-2 {
+    border-right: none;
+  }
+}
