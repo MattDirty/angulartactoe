@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { BoardComponent } from "./board/board.component";
 
@@ -9,5 +9,9 @@ import { BoardComponent } from "./board/board.component";
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('tuto');
+  currentPlayer = signal<'X' | 'O'>('X');
+
+  onNewPlayerTurn(player: 'X' | 'O') {
+    this.currentPlayer.set(player);
+  }
 }

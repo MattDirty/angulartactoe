@@ -3,7 +3,7 @@
 <div class="game-grid">
     @for(row of [0, 1, 2]; track row) {
         @for(col of [0, 1, 2]; track col) {
-            <app-square [row]="row" [col]="col" [value]="gameGrid[row][col]" (click)="handleClick(row, col)"/>
+            <app-square [row]="row" [col]="col" [value]="gameGrid[row][col]" (squareClicked)="handleClick(row, col)"/>
         }
     }
 </div>

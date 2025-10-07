@@ -1,4 +1,4 @@
-import { Component, signal } from "@angular/core";
+import { Component, output, signal } from "@angular/core";
 import { SquareComponent } from "../square/square.component";
 import { Title } from '@angular/platform-browser';
 
@@ -10,15 +10,19 @@ import { Title } from '@angular/platform-browser';
 })
 
 export class BoardComponent {
-  constructor(private title: Title) {}
+  constructor(private title: Title) {
+    this.title.setTitle(`Tic Tac Toe - Player ${this.currentPlayer}'s turn`);
+  }
   gameGrid: ('X' | 'O' | '')[][] = [
     ['', '', ''],
     ['', '', ''],
     ['', '', '']
   ];
-  currentPlayer: ('X' | 'O') = 'X';
+  currentPlayer: ('X' | 'O') =  'X';
+  newPlayerTurn = output<'X' | 'O'>();
   winner = '';
   isOver = signal(false);
+
 
   checkGameOver() {
     this.isOver.update(() => true);
@@ -49,13 +53,19 @@ export class BoardComponent {
     this.isOver.update(() => false);
   }
 
+  changePlayersTurn(newPlayer: 'X' | 'O') {
+    this.currentPlayer = newPlayer;
+    this.newPlayerTurn.emit(this.currentPlayer);
+    this.title.setTitle(`Tic Tac Toe - Player ${this.currentPlayer}'s turn`);
+  }
+
   resetGame() {
     this.gameGrid = [
       ['', '', ''],
       ['', '', ''],
       ['', '', '']
     ];
-    this.currentPlayer = 'X';
+    this.changePlayersTurn('X');
     this.winner = '';
     this.isOver.update(() => false);
   }
@@ -66,8 +76,7 @@ export class BoardComponent {
       return
 
     this.gameGrid[row][col] = this.currentPlayer;
+    this.changePlayersTurn(this.currentPlayer === 'X' ? 'O' : 'X');
     this.checkGameOver();
-    this.currentPlayer = this.currentPlayer === 'X' ? 'O' : 'X';
-    this.title.setTitle(`Tic Tac Toe - Player ${this.currentPlayer}'s turn`);
   }
 }

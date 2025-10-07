@@ -1,3 +1,5 @@
-<app-board />
+<main class="{{ currentPlayer()}}-turn">
+    <app-board (newPlayerTurn)="onNewPlayerTurn($event)"/>
 
-<router-outlet />
+    <router-outlet />
+</main>
